@@ -1,0 +1,103 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{caption}
+\usepackage{calc}
+
+
+
+
+
+\title{Theory basics}
+\author{Arman Korajac}
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\section{Introduction}
+
+Simple mathematical notions in order to begin with computerized tomography. Here we rely on \textbf{Kak \& Slaney - Principles of Computerized Tomographic Imaging}, Section 2.1.
+
+\section{Basic notions}
+
+The Dirac $\delta$-function is supposed to be understood in a distributional sense:
+
+\begin{equation}
+    \int_{- \infty}^{+\infty} f(x) \delta(x) dx = f(0)
+\end{equation}
+
+with all the known properties. 
+
+Linear operators $O$ are defined through the following property:
+\begin{equation}
+    O[\alpha f(x) + \beta g(x)] = \alpha \, O(f(x)) + \beta \, O(g(x))
+\end{equation}
+
+Convolution of a function: 
+\begin{equation}
+    z(t) = x(t)*h(t) = \int_{-\infty}^{+\infty} x(t') h(t- t') dt'. 
+\end{equation}
+
+In a discrete sense:
+\begin{equation}
+    y_i = \tau \sum_{j=-\infty}^{+\infty} x_j h_{i-j} \,.
+\end{equation}
+
+Fourier transform of a function (the factor of $1/2\pi$ can be defined either in the inverse or in the normal one, or both with a $1/\sqrt{2\pi}$):
+\begin{equation}
+    X(\omega) = \int_{-\infty}^{+\infty} x(t) e^{-i\omega t}dt \,.
+\end{equation}
+The inverse:
+\begin{equation}
+    x(t) = \frac{1}{2\pi}  \int_{-\infty}^{+\infty}  X(\omega) e^{i\omega t} d\omega \,.
+\end{equation}
+
+For the discrete versions:
+\begin{align}
+    F_n &= \sum_{k =0}^{N-1} f_k e^{-2\pi ikn/N} \,,\\
+    f_k  &= \frac{1}{N} \sum_{n = 0}^{N-1} F_n e^{2\pi i k n/N}\,.
+\end{align}
+
+The generalization of the Fourier transform in more dimensions:
+    \begin{align}
+        \tilde{f} (\mathbf{k}) & = \int d^3\mathbf{x} f(\mathbf{x)} e^{-i \mathbf{k} \cdot \mathbf{x} } \,, \\ 
+        f(\mathbf{x)}  &= \frac{1}{(2\pi)^3}\int d^3\mathbf{k} \tilde{f}(\mathbf{k)} e^{i \mathbf{k} \cdot \mathbf{x} }\,.
+    \end{align}
+
+The Fourier transform of a convolution is simply the product of their Fourier transforms:
+
+\begin{align}
+    z(t) &= x(t)*h(t) = \int x(t') h(t  -t')dt' \\
+    \mathcal{F}(z(t))(\omega) &= \int z(t) e^{-i\omega t} dt = \int \int x(t') h(t- t')dt'  e^{-i\omega t} dt = \Large{|} -i\omega t = -i\omega(t -t') -i\omega t' \Large{|}  \nonumber \\
+    &=\int x(t') e^{-i\omega t'} dt' \int h(t-t') e^{-i\omega (t-t')} dt 
+\end{align}
+
+
+Simply substitute $dt = d(t- t')$ and we have:
+\begin{equation}
+    \mathcal{F}(z(t))(\omega)  = \mathcal{F}(x(t))(\omega)\times\mathcal{F}(h(t))(\omega)\,.
+\end{equation}
+
+We can also deduce Plancherel's theorem:
+\begin{equation}
+\int f(t) g^\ast(t) dt = \frac{1}{2\pi}\int F(\omega) G^\ast(\omega) d\omega
+\end{equation}
+from simply writing out the Fourier transforms and using the definition of the $\delta$-function:
+\begin{equation}
+    \delta(\omega - \omega') = \frac{1}{2\pi} \int e^{i(\omega - \omega')t}\, dt \,.
+\end{equation}
+From here, the Parseval's formula:
+\begin{equation}
+\int |f(t)|^2 dt = \int |F(\omega)|^2 d\omega
+\end{equation}
+follows directly (for $f = g$).
+
+
+
+
+\end{document}
