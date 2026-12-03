@@ -93,9 +93,152 @@ from simply writing out the Fourier transforms and using the definition of the $
 \end{equation}
 From here, the Parseval's formula:
 \begin{equation}
-\int |f(t)|^2 dt = \int |F(\omega)|^2 d\omega
+\int |f(t)|^2 dt = \int \frac{1}{2\pi} |F(\omega)|^2 d\omega
 \end{equation}
 follows directly (for $f = g$).
+
+A useful example: The Fourier transform of the Gaussian: 
+\begin{equation}
+    G(x) =\frac{1}{\sqrt{2\pi \sigma^2}}e^{-(x-\mu)^2/2\sigma^2}
+\end{equation}
+
+\begin{align}
+    \mathcal{G}(k) = \int_{-\infty}^{+\infty} G(x) e^{-ikx}dx = \frac{1}{\sqrt{2\pi \sigma^2}}\int_{-\infty}^{+\infty} e^{-(x-\mu)^2/2\sigma^2 - ikx}  dx = \frac{1}{\sqrt{2\pi \sigma^2}}\int_{-\infty}^{+\infty} e^{-x^2/2\sigma^2 - ik(x +\mu)}  dx
+\end{align}
+
+where we simply shifted $x-\mu \to x$. Then we can complete the square in the following manner:
+
+\begin{equation}
+-x^2/2\sigma^2 - ikx= -\left[ \left(\frac{x}{\sigma\sqrt{2}}\right)^2 + ikx \right] = -\left[ \left(\frac{x}{\sigma\sqrt{2}}\right)^2 + ikx + \frac{k^2 \sigma^2}{2} - \frac{k^2 \sigma^2}{2} \right]= -\left[ \left(\frac{x}{\sigma\sqrt{2}} + \frac{ik\sigma}{\sqrt{2}}\right)^2 + \frac{k^2 \sigma^2}{2} \right]
+\end{equation}
+
+After doing the substitution 
+\begin{equation} 
+t = \frac{x}{\sigma\sqrt{2}} + \frac{i k\sigma}{\sqrt{2}}
+\end{equation}
+we find:
+
+\begin{align}
+    \mathcal{G}(k)  = \frac{e^{-ik\mu - k^2 \sigma^2/2}}{\sqrt{2\pi \sigma^2}}\int_{-\infty}^{+\infty} e^{-t^2} (\sigma \sqrt{2})  dt  = \frac{e^{-ik\mu - k^2 \sigma^2/2}}{\sqrt{\pi}} \sqrt{\pi} = e^{-ik\mu - k^2 \sigma^2/2}\,.
+\end{align}
+Rewriting it in the final form: 
+\begin{align}
+    \mathcal{G}(k)  = e^{-ik\mu} \times e^{ - k^2 \sigma^2/2} = (\cos(k\mu) - i\sin(k\mu)) e^{ - k^2 \sigma^2/2} \,.
+\end{align}
+
+So there is a damping factor proportional to $\sigma$ here multiplying an oscillatory part. 
+
+
+
+\section{Project 1}
+Introductory project. Simple forward modeling. Let $K(x,y)$ be a kernel function (mimicking maybe some Gaussian smearing of some detector effect or whatever), $f(x)$ the original signal, $\eta(x)$ some random noise. What we can measure at a point $x$ is the function $g(x)$:
+
+\begin{equation}
+    g(x) = \int K(x-y)f(y)dy + \eta(x)\,,
+\end{equation}
+where we \textbf{convolute} the kernel function with our original signal.\\
+
+\textbf{Exercise:} Prove that for a normalized kernel,
+\begin{equation}
+    \int K(x)dx= 1\,,
+\end{equation}
+
+it follows that
+
+\begin{equation}
+    \int dx\int dy K(x-y)f(y) = \int f(x)dx\,.
+\end{equation}
+
+\textbf{Proof:}
+Using Fubini's theorem (assuming the functions behave well - what are the requirements so that we can interchange integration?):
+\begin{equation}
+   \int dy f(y)\int dx K(x-y) = \int dy f(y) \int dt K(t) = \int dy f(y) \,.
+\end{equation}
+
+\vspace{1cm}
+
+\textbf{Exercise:} Going from the continuous to the discrete version of the Fourier transform\\
+
+Start from:
+
+\begin{equation}
+    X(\omega) = \int_{-\infty}^{+\infty} x(t) e^{-i\omega t} dt\,.
+\end{equation}
+
+
+Let us define equal timestamps $t_0, t_1,...t_{N-1}$ where $t_0 < t_1 ...<t_N$ and where $t_n - t_{n-1} = \Delta t$, for every $n$. We can then write $t_n = n \Delta t$. Frequencies are also discretized, i.e. $f \to f_k$, where the frequencies are multiples of a base frequency $f_0$. Let us also write $\omega_k = k \omega_0 =  2\pi k/T$ and $T = N \Delta t$. 
+
+We can simply approximate this integral by a Riemann sum. Since we discretize the time, also the frequency will be discretized as a quantity (is this really true?). Therefore, for a given frequency $\omega_k$:
+
+\begin{equation}
+     X(\omega_k) = \sum_{n=0}^{N-1} x(t_n) e^{-i\omega_k t_n} \Delta t\,.
+\end{equation}
+Then inserting the relations from above:
+
+\begin{equation}
+X(\omega_k) = \sum_{n=0}^{N-1} x(n \Delta t) e^{-i 2\pi k n \Delta t/(N \Delta t)} \Delta t=   \sum_{n=0}^{N-1} x(n \Delta t) e^{-i 2\pi k n/N} \Delta t  = \sum_{n=0}^{N-1} x_n e^{-i 2\pi k n/N} \Delta t
+\end{equation}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
