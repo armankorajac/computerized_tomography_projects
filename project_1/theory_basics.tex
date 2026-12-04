@@ -188,7 +188,7 @@ With $R \to \infty$ we find:
     0 \leq |I_1 + I_2| \leq 0 \,,
 \end{equation}
 
-hence $\lim_{R \to \infty} (I_1 + I_2) = 0$ by the squeeze theorem.
+hence $\lim_{R \to \infty} (I_1 + I_2) = 0$ by the squeeze theorem.\\
 
 Getting back to the residue theorem, we find:
 \begin{equation}
@@ -207,17 +207,9 @@ Rewriting it in the final form:
     \mathcal{G}(k)  = e^{-ik\mu} \times e^{ - k^2 \sigma^2/2} = (\cos(k\mu) - i\sin(k\mu)) e^{ - k^2 \sigma^2/2} \,.
 \end{align}
 
-So there is a damping factor proportional to $\sigma$ here multiplying an oscillatory part. 
+So there is a damping factor proportional to $\sigma^2$ here multiplying an oscillatory part. 
 
-\subsubsection{The ML inequality}
-What we have just done is actually a particular application of a very useful theorem in complex analysis, called the estimation lemma (ML inequality).
 
-For a piecewise smooth contour $\gamma$,
-
-\begin{equation}
-    \left| \int_\gamma f(z)dz \right| \leq ML\,,
-\end{equation}
-where $M = \sup_{z \in \gamma}|f(z)|$ is the maximum modulus of the integrand along the contour, and $L$ is the length of the contour.
 
 \section{Project 1}
 Introductory project. Simple forward modeling. Let $K(x,y)$ be a kernel function (mimicking maybe some Gaussian smearing of some detector effect or whatever), $f(x)$ the original signal, $\eta(x)$ some random noise. What we can measure at a point $x$ is the function $g(x)$:
@@ -239,7 +231,7 @@ it follows that
 \end{equation}
 
 \textbf{Proof:}
-Using Fubini's theorem (assuming the functions behave well - what are the requirements so that we can interchange integration?):
+Using Fubini's theorem (assuming the functions behave well - what are the requirements so that we can interchange integration? Answer: Absolute integrability of $h(x,y)$!):
 \begin{equation}
    \int dy f(y)\int dx K(x-y) = \int dy f(y) \int dt K(t) = \int dy f(y) \,.
 \end{equation}
@@ -294,6 +286,152 @@ The difference is explained in Fig.~\ref{fig:fouriertransform}.
 \end{figure}
 
 
+\clearpage
+
+\subsection{Exercise: The FT of a Dirac comb is also a Dirac comb}
+
+This is a nice theoretical pre-requisite. 
+A Dirac comb is defined as:
+\begin{equation}
+    D(t) = \sum_{n=-\infty}^{\infty} \delta (t - n \Delta t)
+\end{equation}
+where $\Delta t$ again is some finite time sample. 
+
+
+The FT is:
+\begin{equation}
+    \tilde{D}(\omega) = \int_{-\infty}^{+\infty} D(t) e^{-i\omega t}dt = \int_{-\infty}^{+\infty} \sum_{n=-\infty}^{\infty}  \delta (t - n \Delta t) e^{-i\omega t}dt
+\end{equation}
+
+
+Strictly speaking, the interchange of summation and integration is not justified by absolute integrability. To circumvent this issue, we first consider a \textbf{truncated Dirac comb} containing \textbf{finitely many terms}, for which the interchange is legitimate. The infinite-comb result is subsequently recovered by taking the limit in the sense of tempered distributions, using the continuity of the Fourier transform on this space. We don't need to go too much in detail. See also the Appendix~\ref{app:interchange} for more info.\\
+
+Therefore, let us analyze:
+
+\begin{equation}
+    \tilde{D}_N(\omega) = \int_{-\infty}^{+\infty} D(t) e^{-i\omega t}dt = \int_{-\infty}^{+\infty} \sum_{n=-N}^{N}  \delta (t - n \Delta t) e^{-i\omega t}dt\,.
+\end{equation}
+
+Simply switching the integration and the finite sum, and also remembering the formula for the finite geometric sum: 
+\begin{equation}
+\sum_{n=0}^{N} q^n = \frac{1-q^{N+1}}{1-q}, \qquad q \neq 1.
+\end{equation}
+
+we find:
+\begin{align}
+    \tilde{D}_N(\omega)  &= \sum_{n=-N}^{N} \,\int_{-\infty}^{+\infty}   \delta (t - n \Delta t) e^{-i\omega t}dt = \sum_{n=-N}^{N} e^{-i\omega n \Delta t} = \left| m = n + N;\,\, m|_{0}^{2N}  \right| \\
+    &= \sum_{m=0}^{2N}e^{-i\omega(m-N) \Delta t} = e^{i\omega N\Delta t}  \sum_{m=0}^{2N}e^{-i\omega m \Delta t} \\
+    & =e^{i\omega N\Delta t} \frac{1 - e^{-i\omega \Delta t(2N+1)}}{1 - e^{-i\omega \Delta t}} = \frac{\sin(\omega \Delta t (N + 1/2))}{\sin(\omega \Delta t/2)}\,,
+\end{align}
+where in the end we used the relation:
+\begin{equation}
+    1 - e^{-2ix} = 2i\sin(x) e^{-ix}\,.
+\end{equation}
+
+
+Therefore, we find:
+\begin{equation}\label{eq:diriKernel}
+    \boxed{ \tilde{D}_N(\omega)  = \sum_{n=-N}^{N} e^{-i\omega n \Delta t} =  \frac{\sin(\omega \Delta t (N + 1/2))}{\sin(\omega \Delta t/2)} \,.}
+\end{equation}
+
+By the way, this function is known as the \textbf{Dirichlet kernel}. It is interesting to examine a couple of its properties, especially in the limit $N\to \infty$, which is the case interesting to us.\\
+
+\textbf{Special values of $\omega$}:
+
+Consider $\omega = 2 \pi m /\Delta t$, $m \in \mathbb{Z}$. Then:
+
+\begin{equation}
+     \tilde{D}_N(\omega = 2\pi m/\Delta t)  = \sum_{n=-N}^{N} e^{-i 2\pi m  n} = \sum_{n=-N}^{N}(e^{-2\pi im)^n} = 2N + 1\,.  
+\end{equation}
+
+Hence:
+\begin{equation}
+    \tilde{D}(\omega = 2\pi m/\Delta t) = \lim_{N\to\infty} \tilde{D}_N(\omega = 2\pi m/\Delta t) = \infty\,.
+\end{equation}
+
+So, the first conclusion: \textbf{For certain values of $\omega$, the function $\tilde{D}(\omega)$ goes to infinity}.\\
+
+\textbf{Area under a frequency domain}:
+
+Let us calculate 
+
+\begin{equation}
+I_N = \int_{-\pi/\Delta t}^{\pi/\Delta t} \tilde{D}_N(\omega) d\omega\,.
+\end{equation}
+
+Inserting the first form that we have in \eqref{eq:diriKernel}
+\begin{align}
+I_N &= \int_{-\pi/\Delta t}^{\pi/\Delta t} \sum_{n=-N}^{N} e^{-i\omega n \Delta t} d\omega = \sum_{n=-N}^{N} \int_{-\pi/\Delta t}^{\pi/\Delta t} e^{-i\omega n \Delta t} d\omega \nonumber\\[+3mm]
+&= \sum_{n=-N}^{N} \frac{-1}{in \Delta t} \left(e^{-in\pi} - e^{in\pi}\right) = \sum_{n=-N}^{N} \frac{i}{n \Delta t}(-2i \sin(n\pi))\,. 
+\end{align}
+
+Note that all terms are zero, except for $n=0$, for which we need to calculate the limit. We find:
+\begin{equation}
+    \lim_{n\to 0} \frac{\sin(n\pi)}{n} = ||\mathrm{L'Hopital||} = \lim_{n\to0}\pi \cos(n\pi) = \pi. 
+\end{equation}
+Finally:
+
+\begin{equation}
+    I_N = 2\pi/\Delta t\,.
+\end{equation}
+
+The second conclusion: \textbf{The area under this function is finite.} It also does \textbf{not} depend on $N$. Therefore:
+\begin{equation}
+    I = \lim_{N\to \infty} I_N = 2\pi/\Delta t\,.
+\end{equation}
+
+
+
+\textbf{Convolution with another function}:
+
+Consider the Dirichlet kernel under an integral with another (smooth test) function $\varphi(\omega)$:
+
+\begin{equation}
+    J_N (\omega) = \int_{-\pi/\Delta t}^{\pi/\Delta t}  \tilde{D}_N(\omega)  \varphi(\omega) d\omega\,.
+\end{equation}
+
+First write $\varphi(\omega) = \varphi(0) +  [\varphi(\omega) - \varphi(0)]$\,.
+
+We have:
+\begin{align}
+     J_N (\omega) &= \varphi(0) \int_{-\pi/\Delta t}^{\pi/\Delta t}  \tilde{D}_N(\omega)d\omega \, + \,   \int_{-\pi/\Delta t}^{\pi/\Delta t}  \tilde{D}_N(\omega)  [\varphi(\omega) - \varphi(0)] d\omega \nonumber \\[+3mm]
+     &= \frac{2\pi \varphi(0) }{\Delta t} +  \int_{-\pi/\Delta t}^{\pi/\Delta t} \frac{\varphi(\omega) - \varphi(0)}{\sin(\omega \Delta t/2)} \sin(\omega \Delta t (N + 1/2)) d\omega\,.
+\end{align}
+
+The other integral can actually be solved using the Riemann-Lebesgue lemma (see App.~\ref{app:riemannlebesgue} for more details). This lemma states:
+\begin{equation}
+   \lim_{N\to \infty} \int_{-\infty}^{+\infty} h(x) e^{-iNx}dx = 0
+\end{equation}
+for absolutely integrable functions $h(x)$. Indeed, the function 
+\begin{equation}
+    \frac{\varphi(\omega) - \varphi(0)}{\sin(\omega \Delta t/2)}
+\end{equation}
+is absolutely integrable, since it is continuous inside the region $\left[ -\pi/\Delta t, \pi/\Delta t \right]$. The only problematic point seems to be $\omega = 0$. However, if we check the limit:
+\begin{equation}
+    \lim_{\omega \to 0}   \frac{\varphi(\omega) - \varphi(0)}{\sin(\omega \Delta t/2)} = \lim_{\omega \to 0} \frac{\varphi'(0)}{(\Delta t/2) \cos (\omega \Delta t/2)} = \frac{2\varphi'(0)}{\Delta t}\,,
+\end{equation}
+
+so this singularity is just an apparent one; the function is absolutely integrable\footnote{It might seem that the choice of adding and subtracting $\varphi(0) $ is random, but it is not. Indeed, if we would have chosen any other point, let's say $\varphi(\omega_0)$, still, the point $\omega = 0$ would be problematic because of the $\sin(\omega \Delta t/2)$ denominator. Only in this way, we regularize this singularity.}. Applying the lemma after taking the limit of $N\to \infty$, we find:
+\begin{equation}
+    \lim_{N\to\infty} J_N(\omega) = J(\omega) = \frac{2\pi\varphi(0)}{\Delta t}\,.
+\end{equation}
+
+We can draw another conclusion: \textbf{Under an integral, the Dirichlet kernel picks up a particular value of the test function.}
+
+If we integrate over $\omega \in (-\infty, + \infty)$, we will see that in each frequency domain of length $2\pi/\Delta t$ we need to do the same procedure: regularize the integral such that we can use the Riemann-Lebesgue lemma by adding and subtracting the function $\varphi(\omega)$ at points where $\omega = 2\pi m/\Delta t$ (since $\sin(\omega \Delta t/2)$ hits a pole for each $m$). Therefore, splitting up the integration domain into these chunks, we find that:
+
+\begin{equation}
+\boxed{
+    \lim_{N\to \infty} \int_{-\infty}^{+\infty} \varphi(\omega) \tilde{D}_N(\omega) d\omega = \frac{2\pi}{\Delta t} \sum_{m} \varphi(2\pi m/\Delta t)\,.}
+\end{equation}
+Hence, \textbf{the Fourier transform of the Dirac comb picks up certain values of the integrand function}. 
+Now, taking into account all these properties that we found, we can definitely state that the FT of a Dirac comb behaves like a sum of $\delta$-functions, and in a distributional sense, comparing to the last equation written here, we can write:
+
+\begin{equation}
+    \boxed{
+\tilde{D}(\omega) = \frac{2\pi}{\Delta t} \sum_{m=-\infty}^{+\infty} \delta (\omega - 2\pi m/\Delta t)\,. 
+    }
+\end{equation}
 
 
 
@@ -303,13 +441,55 @@ The difference is explained in Fig.~\ref{fig:fouriertransform}.
 
 
 
+\section{Nyquist-Shannon sampling theorem}
+
+
+
+
+\begin{appendix}
+
+\section{Some mathematical notions, requirements, definitions and proofs}
+
+\subsection{The ML inequality}
+What we have just done is actually a particular application of a very useful theorem in complex analysis, called the estimation lemma (ML inequality).
+
+For a piecewise smooth contour $\gamma$,
+
+\begin{equation}
+    \left| \int_\gamma f(z)dz \right| \leq ML\,,
+\end{equation}
+where $M = \sup_{z \in \gamma}|f(z)|$ is the maximum modulus of the integrand along the contour, and $L$ is the length of the contour.
+
+
+\subsection{Interchanging of sum and integral (as seen in the Dirac comb derivation)}\label{app:interchange}
+According to Fubini's theorem, a sufficient condition for interchanging an infinite summation and integration,
+\begin{equation}
+    \int_{\Omega} \sum_{n=0}^{\infty} f_n(x) \, dx
+    =
+    \sum_{n=0}^{\infty} \int_{\Omega} f_n(x) \, dx,
+\end{equation}
+is that
+\begin{equation}
+    \boxed{
+        \sum_{n=0}^{\infty} \int_{\Omega} |f_n(x)| \, dx
+        < \infty.
+    }
+\end{equation}
+In other words, it is not sufficient that each individual function $f_n$ is absolutely integrable; the sum of their  absolute integrals must also be finite.
+
+Alternatively, if all functions satisfy $f_n(x) \geq 0$, 
+Tonelli's theorem allows the interchange of summation and 
+integration, even if the resulting integral is infinite.
+
+Note that these are sufficient, rather than necessary, conditions. If they are not satisfied, the interchange may still be justified by other mathematical arguments, for  instance by considering convergence in the distributional sense, as in the case of the Fourier transform of the Dirac comb.
+
+\subsection{Riemann-Lebesgue lemma}\label{app:riemannlebesgue}
 
 
 
 
 
-
-
+\end{appendix}
 
 
 
