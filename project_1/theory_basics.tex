@@ -451,7 +451,7 @@ Now, taking into account all these properties that we found, we can definitely s
 \section{Some mathematical notions, requirements, definitions and proofs}
 
 \subsection{The ML inequality}
-What we have just done is actually a particular application of a very useful theorem in complex analysis, called the estimation lemma (ML inequality).
+What we have done in the main text when calculating the FT of the Gaussian is actually a particular application of a very useful theorem in complex analysis, called the estimation lemma (ML inequality).
 
 For a piecewise smooth contour $\gamma$,
 
@@ -484,6 +484,160 @@ integration, even if the resulting integral is infinite.
 Note that these are sufficient, rather than necessary, conditions. If they are not satisfied, the interchange may still be justified by other mathematical arguments, for  instance by considering convergence in the distributional sense, as in the case of the Fourier transform of the Dirac comb.
 
 \subsection{Riemann-Lebesgue lemma}\label{app:riemannlebesgue}
+The lemma states that:
+
+
+\begin{equation}
+\boxed{
+   \lim_{\omega\to \infty} \int_{-\infty}^{+\infty} f(t) e^{-i\omega t}dt = 0 }
+\end{equation}
+
+for an absolutely integrable function $f(t)$. It is a powerful lemma that tells us basically that the complex exponential will make the function oscillate in the positive and negative direction so much that the areas below and above the $t$-axis will cancel each other.  
+
+Note: $f \in L^1(\mathbb{R)}$ means that the function is absolutely integrable, that is: 
+\begin{equation}
+    \int_{\mathbb{R}} \left|f(x)\right| dx < \infty\,.
+\end{equation}
+
+
+In order to prove the Riemann-Lebesgue lemma, let us first look at the FT of the rectangular function:
+
+\begin{equation}
+    f(t) = \begin{cases}
+1, \quad a \leq x \leq b \\
+0, \quad \mathrm{otherwise}\,.
+\end{cases}
+\end{equation}
+
+We find:
+\begin{align}
+    \tilde{f}(\omega) &= \int_{a}^{b} e^{-i\omega t} \,dt = \frac{i}{\omega}\left[ e^{-i\omega b} - e^{-i\omega a} \right] = \frac{i}{\omega} \left[e^{-i\omega b} \left(1-e^{-i\omega (a-b)} \right)  \right] \nonumber\\[+3mm]
+    &=-\frac{2}{\omega} e^{-i\omega(a+ b)/2} \sin(\omega (a-b)/2)
+\end{align}
+
+We can bound this function easily: 
+
+\begin{equation}
+    0 \leq \left|\tilde{f}(\omega) \right| \leq \frac{2}{\omega}\left|\sin(\omega(a-b)/2)\right|
+\end{equation}
+and for $\omega \to \infty$ the RHS will go to zero, hence, by the squeeze theorem:
+
+
+\begin{equation}
+\lim_{\omega \to \infty} \tilde{f}(\omega) = 0\,.
+\end{equation}
+
+Imagine now constructing a function from \textit{several} rectangles:
+\begin{equation}
+    s(t) = \sum_{j=1}^{M} c_j \mathbf{1}_{[a_j, b_j]} (t)
+\end{equation}
+
+where the function has the value 1 between each $[a_j, b_j]$. We find that the FT is:
+\begin{equation}
+    \tilde{s}(\omega) = \int_{-\infty}^{+\infty} s(t) e^{-i\omega t}dt = \int_{-\infty}^{+\infty} \sum_{j=1}^{M} c_j \mathbf{1}_{[a_j, b_j]} (t) e^{-i\omega t}dt = \sum_{j=1}^{M} c_j \int_{-\infty}^{+\infty} \mathbf{1}_{[a_j, b_j]} (t) e^{-i\omega t}dt  =  \sum_{j=1}^{M} c_j \int_{a_j}^{b_j} e^{-i\omega t}dt\,.
+\end{equation}
+
+Given our previous result, we find similarly: 
+\begin{equation}
+    \lim_{\omega\to\infty} \tilde{s}(\omega) =0\,.
+\end{equation}
+
+Now, a very useful theorem can help us here: \\
+\textbf{Step functions are dense in $L^1(\mathbb{R})$}. 
+This means that for an absolutely integrable function $f(t)$, and for an arbitrary small $\varepsilon > 0$, we can find a finite step function $s(t)$ such that:
+\begin{equation}
+    ||f-s||_1 = \int_{\mathbb{R}} \left|f(t) - s(t) \right| dt < \varepsilon\,.
+\end{equation}
+
+In other words, we can make the integrated absolute difference between those two functions arbitrary small. 
+
+Consider now the FT of an absolutely integrable function $f(t)$. Write first:
+\begin{equation}
+    f(t) = s(t) + [f(t) - s(t)]\,.
+\end{equation}
+
+The FT of $f(t)$ is:
+\begin{equation}
+\tilde{f}(\omega) = \int_{-\infty}^{+\infty} \left(s(t) + [f(t) - s(t)] \right) e^{-i\omega t} dt = \tilde{s}(\omega) + \int_{-\infty}^{+\infty} \left([f(t) - s(t)] \right)e^{-i\omega t} dt\,.
+\end{equation}
+
+We can establish the following relation from this one:
+
+\begin{equation}
+\left|\tilde{f}(\omega) \right| \leq  \left|\tilde{s}(\omega) \right| +  \left| \int_{-\infty}^{+\infty} \left([f(t) - s(t)] \right)e^{-i\omega t} dt\right| \leq \left|\tilde{s}(\omega) \right| +\int_{-\infty}^{+\infty} \left|f(t) - s(t)\right|dt \leq \left|\tilde{s}(\omega) \right| +\varepsilon\,,
+\end{equation}
+
+where we again used $|e^{ix}| =1$. 
+
+Now, if we take $\omega \to \infty$, we can, for an arbitrary small $\varepsilon$ conclude: 
+\begin{equation}
+    \left|\tilde{f}(\omega) \right|  \leq \varepsilon
+\end{equation}
+
+but since the choice of $ \varepsilon $ is arbitrary, then: 
+
+\begin{equation}
+    \left|\tilde{f}(\omega) \right|  \leq 0 \,,
+\end{equation}
+
+hence:
+\begin{equation}
+    \lim_{\omega \to \infty}\tilde{f}(\omega) = \lim_{\omega \to \infty}\int_{-\infty}^{+\infty} f(t) e^{-i\omega t} dt= 0\,. \qed 
+\end{equation}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
