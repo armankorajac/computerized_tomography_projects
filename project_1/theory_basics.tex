@@ -533,9 +533,12 @@ Imagine now constructing a function from \textit{several} rectangles:
 \end{equation}
 
 where the function has the value 1 between each $[a_j, b_j]$. We find that the FT is:
-\begin{equation}
-    \tilde{s}(\omega) = \int_{-\infty}^{+\infty} s(t) e^{-i\omega t}dt = \int_{-\infty}^{+\infty} \sum_{j=1}^{M} c_j \mathbf{1}_{[a_j, b_j]} (t) e^{-i\omega t}dt = \sum_{j=1}^{M} c_j \int_{-\infty}^{+\infty} \mathbf{1}_{[a_j, b_j]} (t) e^{-i\omega t}dt  =  \sum_{j=1}^{M} c_j \int_{a_j}^{b_j} e^{-i\omega t}dt\,.
-\end{equation}
+\begin{align}
+    \tilde{s}(\omega) &= \int_{-\infty}^{+\infty} s(t) e^{-i\omega t}dt 
+    = \int_{-\infty}^{+\infty} \sum_{j=1}^{M} c_j \mathbf{1}_{[a_j, b_j]} (t) e^{-i\omega t}dt  \nonumber \\ &
+    = \sum_{j=1}^{M} c_j \int_{-\infty}^{+\infty} \mathbf{1}_{[a_j, b_j]} (t) e^{-i\omega t}dt  
+    =\sum_{j=1}^{M} c_j \int_{a_j}^{b_j} e^{-i\omega t}dt\,.
+\end{align}
 
 Given our previous result, we find similarly: 
 \begin{equation}
@@ -586,6 +589,47 @@ hence:
 \end{equation}
 
 
+\subsubsection{A weaker statement and proof of Riemann-Lebesgue lemma}
+
+
+There is actually a simpler way to derive the lemma, albeit we have then one more requirement from the function $f(t)$. One can simply use integration by parts.
+
+
+
+%\lim_{\omega\to \infty} \int_{-\infty}^{+\infty} f(t) e^{-i\omega t}dt = 0 }
+Starting from:
+\begin{equation}
+\int_{-\infty}^{+\infty} f(t) e^{-i\omega t}dt  
+\end{equation}
+
+define:
+
+\begin{align}
+u &= f(t) \implies du = f'(t) dt \nonumber\\[+3mm]   dv &= e^{-i\omega t}dt \implies v = (i/\omega)e^{-i\omega t} \,.
+\end{align}
+
+We then have:
+
+
+\begin{equation}
+\int_{-\infty}^{+\infty} f(t) e^{-i\omega t}dt  = f(t) \frac{i}{\omega}e^{-i\omega t} |^{+\infty}_{-\infty} - \frac{i}{\omega}\int_{-\infty}^{+\infty} f'(t) e^{-i\omega t} dt\,.
+\end{equation}
+
+Again, some estimation: 
+
+\begin{align}
+\left |\int_{-\infty}^{+\infty} f(t) e^{-i\omega t}dt \right|  &\leq \frac{1}{\omega}|f(t)|\,|^{+\infty}_{-\infty} + \frac{1}{\omega}\left |\int_{-\infty}^{+\infty} f'(t) e^{-i\omega t} dt \right| \nonumber \\
+&\leq \frac{1}{\omega} \left(|f(\infty)| - |f(-\infty)|\right) + \frac{1}{\omega} \int_{-\infty}^{+\infty}|f'(t)|dt\,.
+\end{align}
+
+
+Assuming also the derivative of $f(t)$ is absolutely integrable, and that $f(\infty), f(-\infty) $ are finite-valued, we establish:
+
+\begin{equation}
+\left |\int_{-\infty}^{+\infty} f(t) e^{-i\omega t}dt \right|  \leq \frac{C}{\omega}.
+\end{equation}
+
+Taking $\omega \to \infty$ on both sides, we prove again the RL lemma. 
 
 
 
@@ -593,33 +637,30 @@ hence:
 
 
 
+\section{Support of a function}
+The support of a function $f$ is defined as:
+\begin{equation}
+    \mathrm{supp}(f) = \overline{\{x \in \mathbb{R}: f(x) \neq 0\}}.
+\end{equation}
+
+The overline denotes the closure of the set, meaning that we also include its limit points.
+Intuitively, the support tells us where the function is nonzero, including the boundary of that region.
+A function has compact support if its support is compact. In $\mathbb{R^n}$, by the Heine–Borel theorem, this means that the support is closed and bounded.
+
+In one dimension, this simply means that there exists some finite $R$ such that:
+\begin{equation}
+    f(x) = 0 \,\mathrm{\,for\,  all}\,\, |x| > R\,.
+\end{equation}
 
 
+We can speak of compact support in either domain:
+\begin{itemize}
+\item Compact support in position space: the signal is exactly zero outside a finite spatial interval.
+\item Compact support in Fourier space: the signal contains no frequencies above a certain maximum frequency. This is called a band-limited signal.
+\end{itemize}
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+Interestingly, a nonzero function cannot have compact support in both domains simultaneously.
 
 
 
