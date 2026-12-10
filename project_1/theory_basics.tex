@@ -1,12 +1,22 @@
 \documentclass{article}
-\usepackage{graphicx} % Required for inserting images
+\usepackage{graphicx} 
 \usepackage{amsmath}
 \usepackage{amsfonts}
 \usepackage{amssymb}
 \usepackage{amsthm}
 \usepackage{caption}
 \usepackage{calc}
+\usepackage{inputenc}
+\usepackage{mathtools}
 
+
+
+\newcommand{\sinc}{\mathrm{sinc}}
+\newcommand{\intinf}{\int_{-\infty}^{+\infty}}
+\newcommand{\omegamax}{\omega_{\rm max}}
+
+\DeclarePairedDelimiter\ceil{\lceil}{\rceil}
+\DeclarePairedDelimiter\floor{\lfloor}{\rfloor}
 
 
 
@@ -69,7 +79,7 @@ The generalization of the Fourier transform in more dimensions:
         f(\mathbf{x)}  &= \frac{1}{(2\pi)^3}\int d^3\mathbf{k} \tilde{f}(\mathbf{k)} e^{i \mathbf{k} \cdot \mathbf{x} }\,.
     \end{align}
 
-The Fourier transform of a convolution is simply the product of their Fourier transforms:
+\textbf{The Fourier transform of a convolution is simply the product of their Fourier transforms}:
 
 \begin{align}
     z(t) &= x(t)*h(t) = \int x(t') h(t  -t')dt' \\
@@ -93,9 +103,23 @@ from simply writing out the Fourier transforms and using the definition of the $
 \end{equation}
 From here, the Parseval's formula:
 \begin{equation}
-\int |f(t)|^2 dt = \int \frac{1}{2\pi} |F(\omega)|^2 d\omega
+\int |f(t)|^2 dt = \frac{1}{2\pi}\int  |F(\omega)|^2 d\omega
 \end{equation}
 follows directly (for $f = g$).
+
+On the other hand, \textbf{the Fourier transform of a product of functions is a convolution in the frequency space}. Define:
+\begin{equation}
+    h(t) = f(t) \cdot g(t)\,.
+\end{equation}
+
+Then:
+
+\begin{align}
+    \tilde{h}(\omega) &= \int f(t) g(t) e^{-i\omega t}dt = \int f(t) g(t') \delta (t-t') e^{-i\omega t} dt \,dt' \nonumber \\
+    &=\frac{1}{2\pi}\int f(t) g(t') e^{i\omega^{\prime}(t-t')} e^{-i\omega t}d\omega^\prime dt \,dt' = \frac{1}{2\pi}\int d\omega^{\prime} \int f(t) e^{-i(\omega - \omega^\prime)t}dt \int g(t') e^{-i\omega^\prime t' } dt' \nonumber \\
+    &= \frac{1}{2\pi} \int d\omega' \tilde{f}(\omega - \omega') \tilde{g}(\omega') = \mathrm{conv} (\tilde{f}, \tilde{g})\,.
+\end{align}
+Obviously, since multiplication is commutative, the convolution can be defined s.t. the $\omega - \omega'$ is the argument of $\tilde{g}$\,. The same conclusions hold also for inverse FTs.
 
 \subsection{A useful example: The Fourier transform of the Gaussian}
 The Gaussian with its mean $\mu$ and deviation $\sigma$ is defined as: 
@@ -207,7 +231,10 @@ Rewriting it in the final form:
     \mathcal{G}(k)  = e^{-ik\mu} \times e^{ - k^2 \sigma^2/2} = (\cos(k\mu) - i\sin(k\mu)) e^{ - k^2 \sigma^2/2} \,.
 \end{align}
 
-So there is a damping factor proportional to $\sigma^2$ here multiplying an oscillatory part. 
+So there is a damping factor proportional to $\sigma^2$ here multiplying an oscillatory part. Note that for $\mu = 0$ the FT is:
+\begin{equation}
+\mathcal{G}(k)  =  e^{-k^2 \sigma^2/2}\,.
+\end{equation}
 
 
 
@@ -309,7 +336,7 @@ Strictly speaking, the interchange of summation and integration is not justified
 Therefore, let us analyze:
 
 \begin{equation}
-    \tilde{D}_N(\omega) = \int_{-\infty}^{+\infty} D(t) e^{-i\omega t}dt = \int_{-\infty}^{+\infty} \sum_{n=-N}^{N}  \delta (t - n \Delta t) e^{-i\omega t}dt\,.
+    \tilde{D}_N(\omega) = \int_{-\infty}^{+\infty} D_N(t) e^{-i\omega t}dt = \int_{-\infty}^{+\infty} \sum_{n=-N}^{N}  \delta (t - n \Delta t) e^{-i\omega t}dt\,.
 \end{equation}
 
 Simply switching the integration and the finite sum, and also remembering the formula for the finite geometric sum: 
@@ -334,7 +361,8 @@ Therefore, we find:
     \boxed{ \tilde{D}_N(\omega)  = \sum_{n=-N}^{N} e^{-i\omega n \Delta t} =  \frac{\sin(\omega \Delta t (N + 1/2))}{\sin(\omega \Delta t/2)} \,.}
 \end{equation}
 
-By the way, this function is known as the \textbf{Dirichlet kernel}. It is interesting to examine a couple of its properties, especially in the limit $N\to \infty$, which is the case interesting to us.\\
+By the way, this function is known as the \textbf{Dirichlet kernel}. The ratio is defined by continuous extension whenever the denominator vanishes. 
+It is interesting to examine a couple of its properties, especially in the limit $N\to \infty$, which is the case interesting to us.\\
 
 \textbf{Special values of $\omega$}:
 
@@ -349,7 +377,7 @@ Hence:
     \tilde{D}(\omega = 2\pi m/\Delta t) = \lim_{N\to\infty} \tilde{D}_N(\omega = 2\pi m/\Delta t) = \infty\,.
 \end{equation}
 
-So, the first conclusion: \textbf{For certain values of $\omega$, the function $\tilde{D}(\omega)$ goes to infinity}.\\
+So, the first conclusion: \textbf{For certain values of $\omega$, the function/distribution $\tilde{D}(\omega)$ goes to infinity}.\\
 
 \textbf{Area under a frequency domain}:
 
@@ -382,19 +410,19 @@ The second conclusion: \textbf{The area under this function is finite.} It also 
 
 
 
-\textbf{Convolution with another function}:
+\textbf{Distributional limit against a test function}:
 
 Consider the Dirichlet kernel under an integral with another (smooth test) function $\varphi(\omega)$:
 
 \begin{equation}
-    J_N (\omega) = \int_{-\pi/\Delta t}^{\pi/\Delta t}  \tilde{D}_N(\omega)  \varphi(\omega) d\omega\,.
+    J_N = \int_{-\pi/\Delta t}^{\pi/\Delta t}  \tilde{D}_N(\omega)  \varphi(\omega) d\omega\,.
 \end{equation}
 
 First write $\varphi(\omega) = \varphi(0) +  [\varphi(\omega) - \varphi(0)]$\,.
 
 We have:
 \begin{align}
-     J_N (\omega) &= \varphi(0) \int_{-\pi/\Delta t}^{\pi/\Delta t}  \tilde{D}_N(\omega)d\omega \, + \,   \int_{-\pi/\Delta t}^{\pi/\Delta t}  \tilde{D}_N(\omega)  [\varphi(\omega) - \varphi(0)] d\omega \nonumber \\[+3mm]
+     J_N &= \varphi(0) \int_{-\pi/\Delta t}^{\pi/\Delta t}  \tilde{D}_N(\omega)d\omega \, + \,   \int_{-\pi/\Delta t}^{\pi/\Delta t}  \tilde{D}_N(\omega)  [\varphi(\omega) - \varphi(0)] d\omega \nonumber \\[+3mm]
      &= \frac{2\pi \varphi(0) }{\Delta t} +  \int_{-\pi/\Delta t}^{\pi/\Delta t} \frac{\varphi(\omega) - \varphi(0)}{\sin(\omega \Delta t/2)} \sin(\omega \Delta t (N + 1/2)) d\omega\,.
 \end{align}
 
@@ -408,12 +436,12 @@ for absolutely integrable functions $h(x)$. Indeed, the function
 \end{equation}
 is absolutely integrable, since it is continuous inside the region $\left[ -\pi/\Delta t, \pi/\Delta t \right]$. The only problematic point seems to be $\omega = 0$. However, if we check the limit:
 \begin{equation}
-    \lim_{\omega \to 0}   \frac{\varphi(\omega) - \varphi(0)}{\sin(\omega \Delta t/2)} = \lim_{\omega \to 0} \frac{\varphi'(0)}{(\Delta t/2) \cos (\omega \Delta t/2)} = \frac{2\varphi'(0)}{\Delta t}\,,
+    \lim_{\omega \to 0}   \frac{\varphi(\omega) - \varphi(0)}{\sin(\omega \Delta t/2)} = \lim_{\omega \to 0} \frac{\varphi'(\omega)}{(\Delta t/2) \cos (\omega \Delta t/2)} = \frac{2\varphi'(0)}{\Delta t}\,,
 \end{equation}
 
-so this singularity is just an apparent one; the function is absolutely integrable\footnote{It might seem that the choice of adding and subtracting $\varphi(0) $ is random, but it is not. Indeed, if we would have chosen any other point, let's say $\varphi(\omega_0)$, still, the point $\omega = 0$ would be problematic because of the $\sin(\omega \Delta t/2)$ denominator. Only in this way, we regularize this singularity.}. Applying the lemma after taking the limit of $N\to \infty$, we find:
+Since the apparent singularity at $\omega=0$ is removable, the resulting function is continuous on the compact integration interval and therefore absolutely integrable. By extending it by zero outside this interval, we obtain a function belonging to $L^1(\mathbb{R})$, to which the Riemann--Lebesgue lemma can be applied.\footnote{It might seem that the choice of adding and subtracting $\varphi(0) $ is random, but it is not. Indeed, if we would have chosen any other point, let's say $\varphi(\omega_0)$, still, the point $\omega = 0$ would be problematic because of the $\sin(\omega \Delta t/2)$ denominator. Only in this way, we regularize this singularity.}. Applying the lemma after taking the limit of $N\to \infty$, we find:
 \begin{equation}
-    \lim_{N\to\infty} J_N(\omega) = J(\omega) = \frac{2\pi\varphi(0)}{\Delta t}\,.
+    \lim_{N\to\infty} J_N = J= \frac{2\pi\varphi(0)}{\Delta t}\,.
 \end{equation}
 
 We can draw another conclusion: \textbf{Under an integral, the Dirichlet kernel picks up a particular value of the test function.}
@@ -424,8 +452,8 @@ If we integrate over $\omega \in (-\infty, + \infty)$, we will see that in each 
 \boxed{
     \lim_{N\to \infty} \int_{-\infty}^{+\infty} \varphi(\omega) \tilde{D}_N(\omega) d\omega = \frac{2\pi}{\Delta t} \sum_{m} \varphi(2\pi m/\Delta t)\,.}
 \end{equation}
-Hence, \textbf{the Fourier transform of the Dirac comb picks up certain values of the integrand function}. 
-Now, taking into account all these properties that we found, we can definitely state that the FT of a Dirac comb behaves like a sum of $\delta$-functions, and in a distributional sense, comparing to the last equation written here, we can write:
+Hence, \textbf{the Fourier transform of the Dirac comb picks up certain values of the integrand function}.\footnote{We are effectively interchanging a limit and an infinite summation again in the last expression. Choosing a smooth test function $\varphi(\omega)$ with compact support ensures that only finitely many frequency intervals contribute. We can therefore apply the previous result to each interval separately and interchange the finite summation with the limit $N\to\infty$.}
+Now, taking into account all these properties tfhat we found, we can definitely state that the FT of a Dirac comb behaves like a sum of $\delta$-functions, and in a distributional sense, comparing to the last equation written here, we can write:
 
 \begin{equation}
     \boxed{
@@ -435,17 +463,218 @@ Now, taking into account all these properties that we found, we can definitely s
 
 
 
-
-
-
-
-
-
 \section{Nyquist-Shannon sampling theorem}
 
+\subsection{Nyquist condition}
+Now that we understand the Dirac comb in the time and in the frequency space, let us look at the physical consequences a bit closer. 
+Define the function
+\begin{equation}
+    f_s(t) = f(t) \cdot D(t)\,.
+\end{equation}
+
+We have already shown before (page 3) that the FT of a product is a convolution in the frequency space. Therefore:
+\begin{align}
+    \tilde{f}_s (\omega) &= \frac{1}{2\pi} \int d \omega' \tilde{f}(\omega - \omega') \tilde{D}(\omega') = \frac{1}{2\pi} \int d \omega' \tilde{f}(\omega - \omega') \frac{2\pi}{\Delta t} \sum_m \delta \left(\omega' - \frac{2\pi m}{\Delta t} \right) \nonumber \\[+3mm]
+    &= \frac{1}{\Delta t} \sum_m \int d \omega' \tilde{f}(\omega - \omega') \delta \left(\omega' - \frac{2\pi m}{\Delta t} \right) = \frac{1}{\Delta t} \sum_m \tilde{f}(\omega - 2\pi m/\Delta t)\,.
+\end{align}
+
+Now, if we have a frequency $\omega_{\rm max}$ s.t. $f(\omega) = 0$ for $|\omega| > \omega_{\rm max}$, then this also reduces the range of $m$. We can simply deduce this from the fact:
+\begin{equation}
+    -\omegamax < \omega - \frac{2\pi m}{\Delta t} < \omegamax \implies \omega - \omegamax < 2\pi m/\Delta t < \omega + \omegamax\,,
+\end{equation}
+
+i.e.
+\begin{equation}
+\lfloor \frac{\omega - \omegamax}{\omega_s} \rfloor < m < \lfloor \frac{\omega + \omegamax}{\omega_s} \rfloor \,,
+\end{equation}
+
+where we have used the floor function. 
+
+Let us write out a couple of terms of $\tilde{f}_s(\omega)$:
+\begin{equation}
+\tilde{f}_s(\omega) = \frac{1}{\Delta t} \sum_{m = m_{\rm min}}^{m_{\rm max}} \tilde{f}(\omega - m\omega_s) = \frac{1}{\Delta t} \left(...+ \tilde{f}(\omega - 3\omega_s) + \tilde{f}(\omega - 2\omega_s) +...\tilde{f}(\omega) + ...+ \tilde{f}(\omega + 3\omega_s) + ...\right)\,.
+\end{equation}
+Interestingly, what we get is: \textbf{Sampling in position/time space creates periodically shifted copies of the original spectrum in frequency space!}
+
+Let us compare for a second the neighboring copies, $\tilde{f}(\omega)$ and $\tilde{f}(\omega - \omega_s)$\,. 
+
+
+Remember that the function $\tilde{f}(\omega)$ is zero if the argument is above $\omegamax$. So, the function is defined between $[-\omegamax, + \omegamax]$. For $\tilde{f}(\omega - \omega_s)$ the support of the function is $[-\omegamax + \omega_s,\,  \omegamax + \omega_s]$. For the two copies not to overlap over the region of, then the domain of $\tilde{f}(\omega - \omega_s)$ needs to be shifted by at least $2\omegamax$ w.r.t.  $\tilde{f}(\omega)$. This means that 
+
+\begin{equation}
+\boxed{
+\omega_s > 2 \,\omegamax. }
+\end{equation} 
+Let us also define the \textbf{Nyquist frequency}:
+\begin{equation}
+\boxed{
+    \omega_{\rm Ny} = \pi/\Delta t= \omega_s/2\,.}
+\end{equation}
+We can write then:
+\begin{equation}
+     \omega_{\rm Ny} > \omegamax\,.
+\end{equation}
+Therefore, we find that \textbf{for the shifted copies not to overlap, our sampling frequency $\nu_s$ needs to be at least 2 times larger than the $\nu_{max}$, i.e. the maximum frequency we are supporting/reaching.} From this it also follows that our sampling time $\Delta t$ needs to satisfy the following condition: 
+\begin{equation}
+    \Delta t < \pi/\omegamax = 1 /2\nu_{\rm max}\,.
+\end{equation}
+
+A representation of this is given in Fig.~\ref{fig:sampling}. Another thing to note is that, since the shortest period in our domain is then $T = 2\pi/\omegamax$, the Nyquist condition tells us that:
+\begin{equation}
+    \Delta t < T_{\rm min}/2\,.
+\end{equation}
+So the factor of 2 tells us that we need more than two sampling points per period of the fastest oscillation (not two sampling points for the entire signal) for the copies not to overlap. 
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{spectral_overlap.png}
+    \caption{How to overcome the overlap in the frequency space. }
+    \label{fig:sampling}
+\end{figure}
+
+
+Now, there is a hidden caveat here, and it is important that these relations stay inequalities. Namely, if our sampling frequency is exactly $\nu_s = 2 \nu_{\rm max}$, in some cases we will not be able 
+
+
+\subsection{Proving the theorem}
+
+
+Let us first define the function:
+\begin{equation}
+    H(\omega) = \begin{cases}
+        \Delta t,\,|\omega| \leq \omega_s/2\,, \\
+        0,\,  |\omega| > \omega_s/2\,.
+    \end{cases}
+\end{equation}
+
+The function $H(\omega)$ acts as a filter. 
+
+We first show that:
+
+\begin{equation}
+    H(\omega) \tilde{f}_s (\omega) = \tilde{f}(\omega)\,,
+\end{equation}
+
+where $\tilde{f}_s (\omega)$, as before, is $\tilde{f}_s(\omega) = \frac{1}{\Delta t} \sum_m \tilde{f}(\omega - m\omega_s)$. \\
+
+
+\textbf{Proof}: By definition of $H(\omega)$, for $|\omega| \leq \omega_s/2$ we find:
+
+\begin{equation}
+     H(\omega) \tilde{f}_s (\omega)  = \Delta t \times \tilde{f}_s (\omega) + 0 = \Delta t \times \frac{1}{\Delta t} \sum_m \tilde{f}(\omega - m\omega_s)\,.
+\end{equation}
+
+
+Since we have $\omega_s > 2 \omegamax$, the function is in fact defined from -$\omega_{m}$ to $\omegamax$. Let us find $m_{\rm min}$ and $m_{\rm max}$:
+\begin{equation}
+\omega - m_{\rm max}\omega_{s} = - \omegamax \implies m_{\rm max} = (\omega  + \omegamax)/\omega_s
+\end{equation}
+
+Similarly:
+
+\begin{equation}
+\omega - m_{\rm min}\omega_{s} = \omegamax \implies m_{\rm min} = (\omega  - \omegamax)/\omega_s\,.
+\end{equation}
+
+Note that, since the support for $\omega$ is between $-\omegamax$ and $+\omegamax$, we find:
+
+\begin{equation}
+m_{\rm max} = (\omega  + \omegamax)/\omega_s \implies 0 < m_{\rm max}  < 1/2 + 1/2 = 1\,,
+\end{equation}
+whereas similarly:
+\begin{equation}
+-1 <  m_{\rm min} < 0\,.
+\end{equation}
+
+
+Since $m_{\rm min} < m_{\rm max}$ we find:
+\begin{equation}
+    -1 < m_{\rm min} < m_{\rm max } < 1\,,
+\end{equation}
+
+hence the only whole number taken into account in the sum is $m = 0$. Therefore:
+\begin{equation}
+    H(\omega) \tilde{f}_s (\omega) = \tilde{f}(\omega)\,.
+\end{equation}
+
+Exercise B:
+
+
+The inverse FT of the function $H(\omega)$ is:
+
+\begin{align}
+    h(t) &= \frac{1}{2\pi} \int_{-\infty}^{+\infty} H(\omega) e^{i\omega t} d\omega = \frac{1}{2\pi} \int_{-\omega_s/2}^{\omega_s/2} \Delta t \,e^{i\omega t} d\omega \nonumber \\
+    &= \frac{\Delta t}{2\pi} \int_{-\omega_s/2}^{\omega_s/2} e^{i\omega t} d\omega = \frac{\Delta t}{2\pi} \frac{1}{it} 2i \sin (\omega_s t/2) = \frac{\sin(\omega_s t/2)}{\omega_s t/2} = \mathrm{sinc}(\omega_st/2)\,.
+\end{align}
+
+Don't forget, $\omega_s = 2\pi/\Delta t\,.$
+
+Exercise C:
+
+The inverse FT of a product of functions is simply their convolution in time. \\
+We need to find the inverse FT of $\tilde{f}(\omega) = H(\omega) \tilde{f}_s(\omega)$.
+
+\begin{equation}
+    \mathcal{F}^{-1}(\tilde{f}(\omega)) (t)  = \int dt' h(t') f_s (t-t')\,.
+\end{equation}
+
+We already derived $h(t)$ and we know how the Dirac comb in time-space looks like. Inserting these relations, we have:
+\begin{align}
+    f(t) &= \mathcal{F}^{-1}(\tilde{f}(\omega)) (t) \nonumber \\
+    &= \int dt' \left( {\sinc(\omega_s t'/2)}\right) \left( \sum_n f(n\Delta t) \delta(t - t' - n\Delta t) \right) \nonumber \\
+    &= \sum_n \left( \sinc(\omega_s (t - n\Delta t)/2)\right) f(n \Delta t)\, = \sum_n \sinc \left(\frac{\pi t}{\Delta t} - \pi n \right)f(n\Delta t)\,.
+\end{align}
+Finally:
+\begin{equation}
+\boxed{
+f(t) = \sum_n \sinc \left(\frac{\pi t}{\Delta t} - \pi n \right)f(n\Delta t)\,.
+}    
+\end{equation}
+
+
+Is this the way we reconstruct our original function through discrete measurements of it! However, note for the theorem to work, \textbf{the Nyquist condition needs to be fulfilled.} We \textbf{need} to sample in a way s.t. $\omega_s > 2 \omegamax$, otherwise the proof does not work. See Fig.~\ref{fig:nyquistshannon} for a flowchart. 
+
+
+A couple of concluding remarks:
+\begin{itemize}
+
+\item The sampling interval $\Delta t$ determines the maximum frequency we can represent without aliasing (overlapping):
+  \begin{equation}
+  \omega_{\mathrm{Nyq}}=\frac{\pi}{\Delta t}.
+  \end{equation}
+\item Total observation duration $T=N\Delta t$ determines the spacing between our discrete Fourier transform frequency bins:
+  \begin{equation}
+  \Delta\omega=\frac{2\pi}{T}.
+  \end{equation}
+\item Sampling more densely increases our accessible frequency range, whereas measuring for longer gives us finer frequency-bin spacing.
+\end{itemize}
+
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.8\linewidth]{nyquist–shannon-sampling.png}
+    \caption{The Nyquist-Shannon sampling theorem.}
+    \label{fig:nyquistshannon}
+\end{figure}
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\clearpage
 \begin{appendix}
 
 \section{Some mathematical notions, requirements, definitions and proofs}
@@ -489,10 +718,10 @@ The lemma states that:
 
 \begin{equation}
 \boxed{
-   \lim_{\omega\to \infty} \int_{-\infty}^{+\infty} f(t) e^{-i\omega t}dt = 0 }
+   \lim_{|\omega| \to \infty} \int_{-\infty}^{+\infty} f(t) e^{-i\omega t}dt = 0 }
 \end{equation}
 
-for an absolutely integrable function $f(t)$. It is a powerful lemma that tells us basically that the complex exponential will make the function oscillate in the positive and negative direction so much that the areas below and above the $t$-axis will cancel each other.  
+for an absolutely integrable function $f(t)$\footnote{Either for $\omega \to +\infty$ or $\omega \to -\infty$, holds in both cases!}. It is a powerful lemma that tells us basically that the complex exponential will make the function oscillate in the positive and negative direction so much that the areas below and above the $t$-axis will cancel each other.  
 
 Note: $f \in L^1(\mathbb{R)}$ means that the function is absolutely integrable, that is: 
 \begin{equation}
@@ -512,19 +741,19 @@ In order to prove the Riemann-Lebesgue lemma, let us first look at the FT of the
 We find:
 \begin{align}
     \tilde{f}(\omega) &= \int_{a}^{b} e^{-i\omega t} \,dt = \frac{i}{\omega}\left[ e^{-i\omega b} - e^{-i\omega a} \right] = \frac{i}{\omega} \left[e^{-i\omega b} \left(1-e^{-i\omega (a-b)} \right)  \right] \nonumber\\[+3mm]
-    &=-\frac{2}{\omega} e^{-i\omega(a+ b)/2} \sin(\omega (a-b)/2)
+    &=\frac{2}{\omega} e^{-i\omega(a+ b)/2} \sin(\omega (b-a)/2)
 \end{align}
 
 We can bound this function easily: 
 
 \begin{equation}
-    0 \leq \left|\tilde{f}(\omega) \right| \leq \frac{2}{\omega}\left|\sin(\omega(a-b)/2)\right|
+    0 \leq \left|\tilde{f}(\omega) \right| \leq \frac{2}{|\omega|}\left|\sin(\omega(b-a)/2)\right| \leq \frac{2}{|\omega|}
 \end{equation}
-and for $\omega \to \infty$ the RHS will go to zero, hence, by the squeeze theorem:
+and for $|\omega| \to \infty$ the RHS will go to zero, hence, by the squeeze theorem:
 
 
 \begin{equation}
-\lim_{\omega \to \infty} \tilde{f}(\omega) = 0\,.
+\lim_{|\omega| \to \infty} \tilde{f}(\omega) = 0\,.
 \end{equation}
 
 Imagine now constructing a function from \textit{several} rectangles:
@@ -542,7 +771,7 @@ where the function has the value 1 between each $[a_j, b_j]$. We find that the F
 
 Given our previous result, we find similarly: 
 \begin{equation}
-    \lim_{\omega\to\infty} \tilde{s}(\omega) =0\,.
+    \lim_{|\omega|\to\infty} \tilde{s}(\omega) =0\,.
 \end{equation}
 
 Now, a very useful theorem can help us here: \\
@@ -572,7 +801,27 @@ We can establish the following relation from this one:
 
 where we again used $|e^{ix}| =1$. 
 
-Now, if we take $\omega \to \infty$, we can, for an arbitrary small $\varepsilon$ conclude: 
+Now, if we take $\omega \to \infty$, we can, for an arbitrary small $\varepsilon$ conclude\footnote{Here we should be more cautious like mathematicians. The $\limsup$ allows us to express precisely what we mean without assuming beforehand that the limit exists. Taking the $\limsup$ of both sides, we obtain
+\begin{equation}
+    0 \leq
+    \limsup_{|\omega|\to\infty}|\tilde{f}(\omega)|
+    \leq
+    \limsup_{|\omega|\to\infty}|\tilde{s}(\omega)|
+    + \varepsilon
+    = \varepsilon.
+\end{equation}
+
+Since $\varepsilon>0$ can be chosen arbitrarily small,
+and since $|\tilde{f}(\omega)|$ is nonnegative, it follows
+that
+\begin{equation}
+    \lim_{|\omega|\to\infty}\tilde{f}(\omega)
+    =
+    \lim_{|\omega|\to\infty}
+    \int_{\mathbb{R}} f(t)e^{-i\omega t}\,dt
+    = 0.
+    \qed
+\end{equation}}: 
 \begin{equation}
     \left|\tilde{f}(\omega) \right|  \leq \varepsilon
 \end{equation}
@@ -585,11 +834,11 @@ but since the choice of $ \varepsilon $ is arbitrary, then:
 
 hence:
 \begin{equation}
-    \lim_{\omega \to \infty}\tilde{f}(\omega) = \lim_{\omega \to \infty}\int_{-\infty}^{+\infty} f(t) e^{-i\omega t} dt= 0\,. \qed 
+    \lim_{|\omega| \to \infty}\tilde{f}(\omega) = \lim_{|\omega| \to \infty}\int_{-\infty}^{+\infty} f(t) e^{-i\omega t} dt= 0\,. \qed 
 \end{equation}
 
 
-\subsubsection{A weaker statement and proof of Riemann-Lebesgue lemma}
+\subsubsection{A weaker statement and proof of RL lemma to Fourier transform decay under stronger regularity assumptions}
 
 
 There is actually a simpler way to derive the lemma, albeit we have then one more requirement from the function $f(t)$. One can simply use integration by parts.
@@ -599,7 +848,7 @@ There is actually a simpler way to derive the lemma, albeit we have then one mor
 %\lim_{\omega\to \infty} \int_{-\infty}^{+\infty} f(t) e^{-i\omega t}dt = 0 }
 Starting from:
 \begin{equation}
-\int_{-\infty}^{+\infty} f(t) e^{-i\omega t}dt  
+\int_{a}^{b} f(t) e^{-i\omega t}dt  
 \end{equation}
 
 define:
@@ -612,28 +861,254 @@ We then have:
 
 
 \begin{equation}
-\int_{-\infty}^{+\infty} f(t) e^{-i\omega t}dt  = f(t) \frac{i}{\omega}e^{-i\omega t} |^{+\infty}_{-\infty} - \frac{i}{\omega}\int_{-\infty}^{+\infty} f'(t) e^{-i\omega t} dt\,.
+\int_{a}^{b} f(t) e^{-i\omega t}dt  = f(t) \frac{i}{\omega}e^{-i\omega t} |^{b}_{a} - \frac{i}{\omega}\int_{a}^{b} f'(t) e^{-i\omega t} dt\,.
 \end{equation}
 
 Again, some estimation: 
 
-\begin{align}
-\left |\int_{-\infty}^{+\infty} f(t) e^{-i\omega t}dt \right|  &\leq \frac{1}{\omega}|f(t)|\,|^{+\infty}_{-\infty} + \frac{1}{\omega}\left |\int_{-\infty}^{+\infty} f'(t) e^{-i\omega t} dt \right| \nonumber \\
-&\leq \frac{1}{\omega} \left(|f(\infty)| - |f(-\infty)|\right) + \frac{1}{\omega} \int_{-\infty}^{+\infty}|f'(t)|dt\,.
+\begin{align}\label{eq:app:rlestimate}
+\left |\int_{a}^{b} f(t) e^{-i\omega t}dt \right|  &\leq \frac{1}{|\omega|}|f(t)|\,|^{b}_{a} + \frac{1}{|\omega|}\left |\int_{a}^{b} f'(t) e^{-i\omega t} dt \right| \nonumber \\
+&\leq \frac{1}{|\omega|} \left(|f(b)| + |f(a)|\right) + \frac{1}{|\omega|} \int_{a}^{b}|f'(t)|dt\, \sim \frac{C}{|\omega|}.
 \end{align}
 
+However, the bounds here are finite. 
+Extending the integration limits to infinity, we hit on a couple of problems. First, we do not know if the function $f$ converges. Second, the exponential term does not converge at inifinities. To circumvent this, we have to state that the function $f$ needs to be continuously differentiable (i.e. $f$ is continuous everywhere, $f'$ exists everywhere and $f'$ is continuous), absolutely integrable, but also its derivative $f'$ needs to be absolutely integrable (i.e. $f \in C^1$ $f,f' \in L^1(\mathbb{R})$)\,. 
+Under these assumptions, one can establish: 
+\begin{equation}
+    \lim_{t\to \pm \infty} f(t) = 0\,.
+\end{equation}
+Why? Absolute integrability of $f'$ ensures that $f$ has finite limits at both ends, and absolute integrability of $f$ forces those limits to be zero (makes sense kind of). 
+In this case, the boundary terms would vanish (when $a\to - \infty; b \to \infty)$, and we can also extend our integration. Taking the absolute value:
 
-Assuming also the derivative of $f(t)$ is absolutely integrable, and that $f(\infty), f(-\infty) $ are finite-valued, we establish:
 
 \begin{equation}
-\left |\int_{-\infty}^{+\infty} f(t) e^{-i\omega t}dt \right|  \leq \frac{C}{\omega}.
+\left |\int_{-\infty}^{+\infty} f(t) e^{-i\omega t}dt \right|  \leq \frac{||f'||_1}{|\omega|} \to 0 \,, \mathrm{for}\,\, |\omega| \to \infty\,.
 \end{equation}
 
-Taking $\omega \to \infty$ on both sides, we prove again the RL lemma. 
+Notice that we have obtained something stronger than the original Riemann–Lebesgue lemma. \textbf{Smoothness in position space is related to suppression of high-frequency components in Fourier space}. Namely, if we would have:
+\begin{equation}
+f\in C^2, \,\mathrm{with} \,f,f',f''\in L^1\,,
+\end{equation}
+then 
+\begin{equation}
+\tilde{f}(\omega) = \mathcal{O}(1/|\omega|^2).
+\end{equation}
+
+This follows simply from the same steps as we did previously, by using IBP on the term with $f'$, see Eq.~\eqref{eq:app:rlestimate}. Then, we can use the fact that now   $\lim_{t\to \pm \infty} f(t) =   \lim_{t\to \pm \infty} f'(t) = 0\,.$ Obviously this can be generalized for $f \in C^m(\mathbb{R})$ with $f^{(j)} \in L^1(\mathbb{R})$, $j = 0,\ldots,m$, such that:
+\begin{equation}
+    |\tilde{f}(\omega)| \leq \frac{|| f^{(m)} ||_1}{|\omega|^m}\,.
+\end{equation}
+
+\textbf{What about smooth functions then?}
+One might think that with $m \to \infty$ the FT decays extremely rapidly, i.e. \textit{superalgebraically}. 
+The problem is that the numerator depends on $m$, too, and the norms of higher derivatives could grow rapidly. 
+What we can establish for smooth functions, is that for any fixed power $p$, we can choose $m > p$ so that for every $m$:
+\begin{equation}
+    0 \leq |\omega|^p |\tilde{f}(\omega)| \leq \frac{||f^{(m)}||_1}{|\omega|^{m-p}} \to 0, \mathrm{for}\, \omega \to \infty\,.
+\end{equation}
+A good example is the Gaussian. 
+\begin{equation}
+    f(t) = e^{-t^2} \implies \tilde{f}(\omega) = \sqrt{\pi} e^{-\omega^2/4}\,.
+\end{equation}
+
+The Gaussian FT satisfies:
+\begin{equation}
+    \lim_{|\omega| \to \infty} |\omega|^m e^{-\omega^2/4} = 0 
+\end{equation}
+for every finite $m$.
+However, infinite differentiability does not necessarily imply \textit{exponential decay} of the Fourier transform. Exponential decay requires additional mathematical conditions of the original function $f$.
 
 
+\subsection{Analyticity and exponential decay of the Fourier transform}
 
+As demonstrated above, if a function is infinitely
+differentiable and all its derivatives are absolutely
+integrable, its Fourier transform decays faster than any
+inverse power of the frequency. This, however, does not
+necessarily imply exponential decay. To establish
+exponential decay, we need additional conditions related
+to the analyticity of the function.
 
+\paragraph{Smoothness versus real analyticity.}
+
+A function $f$ is said to be real analytic at a point $t_0$
+if there exists a radius $r>0$ such that the function is
+equal to its Taylor series throughout a neighbourhood of
+$t_0$, i.e.
+\begin{equation}
+    \boxed{
+        f(t) = \sum_{n=0}^{\infty}
+        \frac{f^{(n)}(t_0)}{n!}(t-t_0)^n,
+        \qquad |t-t_0|<r.
+    }
+\end{equation}
+
+The crucial point is that the Taylor series, constructed
+exclusively from the derivatives evaluated at $t_0$,
+must reproduce the original function at neighbouring
+points, and not merely at the expansion point itself.
+
+Every real analytic function is infinitely differentiable.
+The converse, however, does not necessarily hold.
+A famous counterexample is given by
+\begin{equation}
+    f(t) =
+    \begin{cases}
+        e^{-1/t^2}, & t\neq 0, \\
+        0,          & t=0.
+    \end{cases}
+\end{equation}
+
+One can show that this function belongs to
+$C^\infty(\mathbb{R})$ and that
+\begin{equation}
+    f^{(n)}(0)=0, \qquad \forall\, n\geq 0.
+\end{equation}
+Consequently, its Taylor series around $t_0=0$ is
+identically zero:
+\begin{equation}
+    T(t) = \sum_{n=0}^{\infty}
+    \frac{f^{(n)}(0)}{n!}t^n = 0.
+\end{equation}
+
+Although $T(0)=f(0)$, we have $T(t)\neq f(t)$ for every
+$t\neq 0$. Thus, no matter how small a neighbourhood of
+zero we choose, the Taylor series fails to reproduce
+the original function.
+
+This illustrates the fundamental difference between
+smoothness and analyticity: smoothness guarantees the
+existence of derivatives of arbitrarily high order,
+whereas analyticity guarantees that these derivatives
+contain sufficient information to reconstruct the
+function locally. \\
+
+\noindent \textbf{Analyticity in the complex plane and Fourier decay.}\\
+
+First, the crucial difference is that \textbf{if a function is holomorphic in the complex plane} (that is, a function for which Cauchy's integral formula can be used), \textbf{then it is analytic in the complex plane. The statement vice versa holds, too.}\\
+%
+Suppose that a function $f(t)$ admits a holomorphic
+continuation $f(z)$ into a strip of the complex plane,
+\begin{equation}
+    |\operatorname{Im}(z)|<a,
+\end{equation}
+and that it satisfies suitable decay conditions within
+this strip. For instance, a sufficient condition is
+\begin{equation}
+    |f(x+iy)|\leq \frac{C_b}{1+x^2},
+    \qquad |y|\leq b<a,
+\end{equation}
+where $C_b$ is a finite constant independent of $x$ and $y$.
+
+Consider the Fourier transform
+\begin{equation}
+    \tilde{f}(\omega) =
+    \int_{\mathbb{R}} f(t)e^{-i\omega t}\,dt.
+\end{equation}
+
+For $\omega>0$, we may deform the integration contour
+downwards in the complex plane by introducing $z=t-ib$,
+where $0<b<a$. Since the integrand is holomorphic within
+the strip and the vertical contour contributions vanish
+at infinity, we obtain
+\begin{align}
+    \tilde{f}(\omega)
+    &= \int_{\mathbb{R}}
+    f(t-ib)e^{-i\omega(t-ib)}\,dt \\
+    &= e^{-b\omega}
+    \int_{\mathbb{R}} f(t-ib)e^{-i\omega t}\,dt.
+\end{align}
+
+Taking the absolute value yields
+\begin{equation}
+    |\tilde{f}(\omega)|
+    \leq e^{-b\omega}
+    \int_{\mathbb{R}} |f(t-ib)|\,dt.
+\end{equation}
+
+For negative frequencies, an analogous argument can be
+made by deforming the contour upwards. Combining both
+cases, we obtain
+\begin{equation}
+    \boxed{
+        |\tilde{f}(\omega)|\leq M_b e^{-b|\omega|},
+        \qquad 0<b<a,
+    }
+\end{equation}
+where $M_b$ is a finite constant independent of $\omega$.
+
+Thus, analyticity within a complex strip, together with
+appropriate decay conditions, leads to exponential
+suppression of the high-frequency Fourier components.
+
+\paragraph{Connection between complex singularities and Fourier decay.}
+
+The presence of singularities in the complex plane
+restricts the distance by which the integration contour
+can be deformed. Consequently, the location of these
+singularities can determine the asymptotic decay rate
+of the Fourier transform.
+
+For example, consider the function
+\begin{equation}
+    f(t)=\frac{1}{1+t^2}.
+\end{equation}
+Its complex continuation,
+\begin{equation}
+    f(z)=\frac{1}{(z-i)(z+i)},
+\end{equation}
+has two poles at $z=\pm i$ and is therefore holomorphic
+within the strip $|\operatorname{Im}(z)|<1$.
+
+Its Fourier transform, which can be calculated using
+the residue theorem, is given by
+\begin{equation}
+    \boxed{
+        \tilde{f}(\omega)=\pi e^{-|\omega|}.
+    }
+\end{equation}
+
+In this example, the exponential decay rate is directly
+related to the distance of the poles from the real axis, see Fig.~\ref{fig:expdecay}.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.85\linewidth]{analytic_strip_FT.png}
+    \caption{Exponential decay of the FT dictated by holomorphiticity and decay conditions.}
+    \label{fig:expdecay}
+\end{figure}
+
+In contrast, the Gaussian function
+\begin{equation}
+    f(z)=e^{-z^2}
+\end{equation}
+is entire, i.e. holomorphic throughout the complex plane.
+Its Fourier transform exhibits an even faster decay:
+\begin{equation}
+    \tilde{f}(\omega)=\sqrt{\pi}\,e^{-\omega^2/4}.
+\end{equation}
+
+Note, however, that being entire alone does not guarantee
+Gaussian decay. The growth of the function away from
+the real axis must also be taken into account.
+
+\paragraph{Physical implications.}
+
+These results establish a remarkable connection between
+the mathematical properties of a function in the complex
+plane and its frequency content. Increasing regularity
+generally leads to stronger asymptotic suppression of
+high-frequency components, while analyticity, under
+appropriate conditions, can lead to exponential
+suppression.
+
+In the context of inverse problems, this has important
+consequences. If a measurement process suppresses the
+high-frequency components of a signal exponentially,
+inverting this process requires an exponentially growing
+amplification factor. Consequently, even small amounts
+of measurement noise can be amplified enormously,
+rendering the reconstruction highly unstable.
 
 
 
