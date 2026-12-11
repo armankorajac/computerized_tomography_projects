@@ -533,7 +533,7 @@ So the factor of 2 tells us that we need more than two sampling points per perio
 \end{figure}
 
 
-Now, there is a hidden caveat here, and it is important that these relations stay inequalities. Namely, if our sampling frequency is exactly $\nu_s = 2 \nu_{\rm max}$, in some cases we will not be able 
+Now, there is a hidden caveat here, and it is important that these relations stay inequalities. Namely, if our sampling frequency is exactly $\nu_s = 2 \nu_{\rm max}$, in some cases we will not be able \textbf{finish this part with the sine example}. 
 
 
 \subsection{Proving the theorem}
@@ -565,7 +565,7 @@ where $\tilde{f}_s (\omega)$, as before, is $\tilde{f}_s(\omega) = \frac{1}{\Del
 \end{equation}
 
 
-Since we have $\omega_s > 2 \omegamax$, the function is in fact defined from -$\omega_{m}$ to $\omegamax$. Let us find $m_{\rm min}$ and $m_{\rm max}$:
+Since we have $\omega_s > 2 \omegamax$, the function is in fact defined from -$\omegamax$ to $\omegamax$. Let us find $m_{\rm min}$ and $m_{\rm max}$:
 \begin{equation}
 \omega - m_{\rm max}\omega_{s} = - \omegamax \implies m_{\rm max} = (\omega  + \omegamax)/\omega_s
 \end{equation}
@@ -632,7 +632,7 @@ f(t) = \sum_n \sinc \left(\frac{\pi t}{\Delta t} - \pi n \right)f(n\Delta t)\,.
 \end{equation}
 
 
-Is this the way we reconstruct our original function through discrete measurements of it! However, note for the theorem to work, \textbf{the Nyquist condition needs to be fulfilled.} We \textbf{need} to sample in a way s.t. $\omega_s > 2 \omegamax$, otherwise the proof does not work. See Fig.~\ref{fig:nyquistshannon} for a flowchart. 
+This is the way we reconstruct our original function through discrete measurements of it! However, note for the theorem to work, \textbf{the Nyquist condition needs to be fulfilled.} We \textbf{need} to sample in a way s.t. $\omega_s > 2 \omegamax$, otherwise the proof does not work. See Fig.~\ref{fig:nyquistshannon} for a flowchart. 
 
 
 A couple of concluding remarks:
@@ -649,13 +649,99 @@ A couple of concluding remarks:
 \item Sampling more densely increases our accessible frequency range, whereas measuring for longer gives us finer frequency-bin spacing.
 \end{itemize}
 
-
 \begin{figure}
     \centering
-    \includegraphics[width=0.8\linewidth]{nyquist–shannon-sampling.png}
+    \includegraphics[width=0.98\linewidth]{nyquist–shannon-sampling.png}
     \caption{The Nyquist-Shannon sampling theorem.}
     \label{fig:nyquistshannon}
 \end{figure}
+
+\subsection{What happens if the Nyquist condition is not fulfilled?}
+
+If the Nyquist condition is not fulfilled, given the theorem that we have just talked about, this means that our original function cannot be reconstructed back. We can however, interpolate still between points, albeit the frequency of our fake reconstructed function will not be generally equal to the true one. \\
+Imagine we have a cosine wave signal:
+\begin{equation}
+    f_1(t) = \cos(2\pi \nu_1 t)\,,
+\end{equation}
+
+and we sample points from this function. Assume that $\nu_{s} < 2\nu_1$, which means the Nyquist condition is not fulfilled. 
+
+We sample $n$ points with $t = n \Delta t = n/\nu_s$. Then, let us try to interpolate a function through these points using a cosine function with \textit{an apparent frequency} labeled as $\nu_{\rm app}$. This is sometimes also called the aliasing frequency. \\
+From the interpolation condition we have: 
+\begin{equation}
+    f_{\rm app}(t)=\cos(2\pi\nu_{\rm app} t) = \cos(2\pi\nu_1t)\, \mathrm{at}\, t = n/\nu_s\,.
+\end{equation}
+Taking into account the periodicity and that the cosine function is an even function, we have:
+\begin{equation}\label{eq:apparentfrequency}
+    2\pi\nu_{\rm app} n/\nu_s = \pm 2\pi \nu_1 n/\nu_s + 2k\pi, k\in \mathbb{Z}\,.
+\end{equation}
+
+Remember that necessarily 
+\begin{equation}\label{eq:appsampling}
+|\nu_{\mathrm{app}}| < \nu_s/2 \implies -\nu_s/2 < \nu_{\mathrm{app}} < \nu_s/2 \,,
+\end{equation} 
+since experimentally this is what we have. 
+
+
+Now, Eq.~\eqref{eq:apparentfrequency} has to hold for \textbf{every n}. A necessary, but not a sufficient condition is that it has to hold for $n= 1$. The strategy is the following: let's see what's the condition for $n=1$, then we will return to the equation above, and see what do we get. 
+
+For $n=1$: 
+\begin{equation}\label{eq:apparentfrequencyn1}
+    2\pi\nu_{\rm app} /\nu_s = \pm 2\pi \nu_1 /\nu_s + 2k\pi, k\in \mathbb{Z}\,.
+\end{equation}
+Now, going back to $f_{\rm app}(t)$ and inserting this relation, we have:
+\begin{equation}
+f_{\rm app}(t = n/\nu_s) = \cos(\pm 2\pi n \nu_1/\nu_s + 2kn\pi) = \cos(\pm 2\pi n\nu_1/\nu_s) = \cos(2\pi \nu_1/\nu_s) = f_1(t=n/\nu_s)\,.
+\end{equation}
+So our requirement is actually true \textbf{for every n}, since $kn$ is a simply an integer too. Therefore, we can use Eq.~\eqref{eq:apparentfrequencyn1}. With further manipulations we find:
+\begin{equation}\label{eq:nuAppWithSigns}
+    \nu_{\rm app} = \pm \nu_1 + k\nu_s\,.
+\end{equation}
+In order to find $k$, note our requirement \eqref{eq:appsampling}. Let us examine first the plus-sign in Eq.~\eqref{eq:apparentfrequency} and only the upper bound:
+\begin{equation}
+\nu_{\rm app} = \nu_1 + k\nu_s < \nu_s/2\,.
+\end{equation}
+It is clear that this inequality can only hold if $k<0$. Writing $k = -|k|$, we find:
+
+\begin{equation}
+\nu_{\rm app} = \nu_1 - |k|\nu_s < \nu_s/2 \implies \nu_1/\nu_s - 1/2 < |k|.
+\end{equation}
+From the other side of the inequality: 
+
+\begin{equation}
+-\nu_s/2<  \nu_1 - |k|\nu_s  \implies \nu_1/\nu_s + 1/2 < |k|.
+\end{equation}
+Combining the requirements together, we have: 
+\begin{equation}
+\nu_1/\nu_s - 1/2 < |k| < \nu_1/\nu_s + 1/2\,.
+\end{equation}
+Now this equation encloses really only one number, namely the integer closest to $\nu_1/\nu_s $. Therefore, we can write $|k| = \mathrm{round}(\nu_1/\nu_s)$. Therefore:
+\begin{equation}\label{eq:appFrequency}
+\boxed{
+    \nu_{\rm app} = | \nu_1 - \nu_s\mathrm{round}(\nu_1/\nu_s)|
+    }
+\end{equation}
+(since the frequency is a positive quantity). 
+
+From the minus sign in Eq.~\eqref{eq:nuAppWithSigns} we will actually get the same equations! Indeed, this is easy to see once we understood the minus sign in front of $k$, but we can nevertheless derive it explicitly: 
+\begin{equation}
+-\nu_s/2 < -\nu_1 + k\nu_s < \nu_s/2 \implies \nu_1/\nu_s - 1/2 < k < \nu_1/\nu_s + 1/2\,,
+\end{equation}
+leading us to the same Eq.~\eqref{eq:appFrequency}. It is also worth examining $\nu_{\rm app}$ as a function of the true frequency $\nu_1$, with a fixed $\nu_s$. 
+In Fig.~\ref{fig:apparentFrequency} we plot $\nu_{\rm app}$ as a function of the true frequency $\nu_1$. 
+
+
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{apparent_frequency_vs_original_frequency.png}
+    \caption{The apparent frequency $\nu_{\rm app}$ as a function of the true frequency $\nu_1$. Note how we do not sample frequencies higher than the Nyquist frequency.}
+    \label{fig:apparentFrequency}
+\end{figure}
+
+
+
+
 
 
 
@@ -1207,3 +1293,4 @@ Interestingly, a nonzero function cannot have compact support in both domains si
 
 
 \end{document}
+
